@@ -16,7 +16,7 @@ namespace myapi.Controllers
             orderService = _orderServices;
         }
         // GET: api/<UsersController>
-        [HttpGet]
+        
      
 
 
@@ -42,10 +42,7 @@ namespace myapi.Controllers
         }
 
         // POST api/<OrderController>
-        [HttpPost]
-        public void Post([FromBody] string value)
-        {
-        }
+       
 
         // PUT api/<OrderController>/5
         [HttpPut("{id}")]

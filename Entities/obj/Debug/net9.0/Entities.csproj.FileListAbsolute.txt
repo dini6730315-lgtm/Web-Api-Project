@@ -22,3 +22,15 @@ C:\Users\9162\source\repos\Web-Api-Project\Entities\obj\Debug\net9.0\Entities.dl
 C:\Users\9162\source\repos\Web-Api-Project\Entities\obj\Debug\net9.0\refint\Entities.dll
 C:\Users\9162\source\repos\Web-Api-Project\Entities\obj\Debug\net9.0\Entities.pdb
 C:\Users\9162\source\repos\Web-Api-Project\Entities\obj\Debug\net9.0\ref\Entities.dll
+C:\Users\דיני רובינשטיין\source\repos\Web-Api-Proje\Entities\bin\Debug\net9.0\Entities.deps.json
+C:\Users\דיני רובינשטיין\source\repos\Web-Api-Proje\Entities\bin\Debug\net9.0\Entities.dll
+C:\Users\דיני רובינשטיין\source\repos\Web-Api-Proje\Entities\bin\Debug\net9.0\Entities.pdb
+C:\Users\דיני רובינשטיין\source\repos\Web-Api-Proje\Entities\obj\Debug\net9.0\Entities.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\דיני רובינשטיין\source\repos\Web-Api-Proje\Entities\obj\Debug\net9.0\Entities.AssemblyInfoInputs.cache
+C:\Users\דיני רובינשטיין\source\repos\Web-Api-Proje\Entities\obj\Debug\net9.0\Entities.AssemblyInfo.cs
+C:\Users\דיני רובינשטיין\source\repos\Web-Api-Proje\Entities\obj\Debug\net9.0\Entities.csproj.CoreCompileInputs.cache
+C:\Users\דיני רובינשטיין\source\repos\Web-Api-Proje\Entities\obj\Debug\net9.0\Entities.sourcelink.json
+C:\Users\דיני רובינשטיין\source\repos\Web-Api-Proje\Entities\obj\Debug\net9.0\Entities.dll
+C:\Users\דיני רובינשטיין\source\repos\Web-Api-Proje\Entities\obj\Debug\net9.0\refint\Entities.dll
+C:\Users\דיני רובינשטיין\source\repos\Web-Api-Proje\Entities\obj\Debug\net9.0\Entities.pdb
+C:\Users\דיני רובינשטיין\source\repos\Web-Api-Proje\Entities\obj\Debug\net9.0\ref\Entities.dll

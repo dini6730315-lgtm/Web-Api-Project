@@ -15,16 +15,13 @@ namespace myapi.Controllers
         {
             productService = _productServices;
         }
+        [HttpGet]
         public async Task<List<Product>> GetProduct()
         {
             return await productService.GetProduct();
         }
         // GET: api/<ProductsController>
-        [HttpGet]
-        public IEnumerable<string> Get()
-        {
-            return new string[] { "value1", "value2" };
-        }
+     
 
         // GET api/<ProductsController>/5
         [HttpGet("{id}")]

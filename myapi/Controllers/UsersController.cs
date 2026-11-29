@@ -11,10 +11,10 @@ namespace APIproj.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-
+  
     public class UsersController : ControllerBase
     {
-
+        static int number = 1;
         IUserService userService;
         public UsersController(IUserService _userServices)
         {
@@ -33,6 +33,7 @@ namespace APIproj.Controllers
         [HttpPost]
         public ActionResult<User> Post([FromBody] User user)
         {
+            user.Id = number++;
             user = userService.Post(user);
             return CreatedAtAction(nameof(Get), new { id = user.Id}, user);
         }
@@ -42,7 +43,7 @@ namespace APIproj.Controllers
            return userService.PostLogin(login);
            
         }
-        [HttpPost("check")]
+       // [HttpPost("check")]
         //public ActionResult<int> Check([FromBody] string password)
         //{
         //   //return userService.Check(password);
@@ -60,11 +61,7 @@ namespace APIproj.Controllers
              userService.Put(user);    
         }
 
-            //// DELETE api/<UsersController>/5
-            //[HttpDelete("{id}")]
-            //public void Delete(int id)
-            //{
-            //}
+         
         }
     }
 

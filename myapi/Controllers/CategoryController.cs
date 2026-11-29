@@ -15,16 +15,13 @@ namespace myapi.Controllers
         {
             categoryService = _categoryServices;
         }
+        [HttpGet]
         public async Task<List<Category>> GetCategory()
         {
             return await categoryService.GetCategory();
         }
         // GET: api/<CategoryController>
-        [HttpGet]
-        public IEnumerable<string> Get()
-        {
-            return new string[] { "value1", "value2" };
-        }
+       
 
         // GET api/<CategoryController>/5
         [HttpGet("{id}")]

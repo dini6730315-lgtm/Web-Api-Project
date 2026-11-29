@@ -2,11 +2,10 @@
 async function getRespone() {
    const postData =
     {
-       userName: document.querySelector(".userName").value,
-       password: document.querySelector(".password").value,
-       firstName: document.querySelector(".firstName").value,
-       lastName: document.querySelector(".lastName").value,
-       
+       Email: document.querySelector(".userName").value,
+       FirstName: document.querySelector(".firstName").value,
+       LastName: document.querySelector(".lastName").value,
+           Password: document.querySelector(".password").value,
     };
     const responsePost = await fetch('api/users', {
         method: 'POST',
