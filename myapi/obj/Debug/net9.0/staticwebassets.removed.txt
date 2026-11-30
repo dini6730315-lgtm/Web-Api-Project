@@ -1,0 +1,3 @@
+C:\Users\דיני רובינשטיין\source\repos\Web-Api-Proje\myapi\wwwroot\Home.html
+C:\Users\דיני רובינשטיין\source\repos\Web-Api-Proje\myapi\wwwroot\home.js
+C:\Users\דיני רובינשטיין\source\repos\Web-Api-Proje\myapi\wwwroot\update.html
