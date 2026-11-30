@@ -16,9 +16,11 @@ namespace APIproj.Controllers
     {
         static int number = 1;
         IUserService userService;
-        public UsersController(IUserService _userServices)
+        private readonly ILogger<UsersController> logger;
+        public UsersController(ILogger<UsersController> logger,IUserService _userServices)
         {
             userService = _userServices;
+            this.logger = logger;
         }
         // GET: api/<UsersController>
         [HttpGet]
@@ -40,6 +42,7 @@ namespace APIproj.Controllers
         [HttpPost("login")]
         public ActionResult<User> PostLogin([FromBody] Login login)
         {
+            logger.LogInformation($"Login attempted with userName: {login.userName} and password:{login.password}");
            return userService.PostLogin(login);
            
         }

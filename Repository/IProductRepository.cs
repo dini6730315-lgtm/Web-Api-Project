@@ -10,8 +10,9 @@ namespace Repository
 {
     public interface IProductRepository
     {
-        Task<List<Product>> GetProduct();
+        Task<(List<Product> Items, int TotalCount)> GetProducts(int minPrice, int maxPrice, int position, int skip, int?[] categoryIds, string? desc);
 
-       
+
+
     }
 }

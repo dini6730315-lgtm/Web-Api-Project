@@ -1,14 +1,29 @@
 {
   "version": 2,
-  "dgSpecHash": "B3M8uCNd+7s=",
+  "dgSpecHash": "BroPhDmlF5s=",
   "success": true,
-  "projectFilePath": "C:\\Users\\9162\\source\\repos\\Web-Api-Project\\Entities\\Entities.csproj",
+  "projectFilePath": "C:\\Users\\דיני רובינשטיין\\source\\repos\\Web-Api-Proj\\Entities\\Entities.csproj",
   "expectedPackageFiles": [
-    "C:\\Users\\9162\\.nuget\\packages\\microsoft.extensions.dependencyinjection\\9.0.0\\microsoft.extensions.dependencyinjection.9.0.0.nupkg.sha512",
-    "C:\\Users\\9162\\.nuget\\packages\\microsoft.extensions.dependencyinjection.abstractions\\9.0.0\\microsoft.extensions.dependencyinjection.abstractions.9.0.0.nupkg.sha512",
-    "C:\\Users\\9162\\.nuget\\packages\\microsoft.windowsdesktop.app.ref\\9.0.17\\microsoft.windowsdesktop.app.ref.9.0.17.nupkg.sha512",
-    "C:\\Users\\9162\\.nuget\\packages\\microsoft.netcore.app.ref\\9.0.17\\microsoft.netcore.app.ref.9.0.17.nupkg.sha512",
-    "C:\\Users\\9162\\.nuget\\packages\\microsoft.aspnetcore.app.ref\\9.0.17\\microsoft.aspnetcore.app.ref.9.0.17.nupkg.sha512"
+    "C:\\Users\\דיני רובינשטיין\\.nuget\\packages\\automapper\\12.0.0\\automapper.12.0.0.nupkg.sha512",
+    "C:\\Users\\דיני רובינשטיין\\.nuget\\packages\\automapper.extensions.microsoft.dependencyinjection\\12.0.0\\automapper.extensions.microsoft.dependencyinjection.12.0.0.nupkg.sha512",
+    "C:\\Users\\דיני רובינשטיין\\.nuget\\packages\\bouncycastle.cryptography\\2.7.0\\bouncycastle.cryptography.2.7.0.nupkg.sha512",
+    "C:\\Users\\דיני רובינשטיין\\.nuget\\packages\\mailkit\\4.18.1\\mailkit.4.18.1.nupkg.sha512",
+    "C:\\Users\\דיני רובינשטיין\\.nuget\\packages\\microsoft.bcl.cryptography\\10.0.0\\microsoft.bcl.cryptography.10.0.0.nupkg.sha512",
+    "C:\\Users\\דיני רובינשטיין\\.nuget\\packages\\microsoft.csharp\\4.7.0\\microsoft.csharp.4.7.0.nupkg.sha512",
+    "C:\\Users\\דיני רובינשטיין\\.nuget\\packages\\microsoft.extensions.configuration.abstractions\\8.0.0\\microsoft.extensions.configuration.abstractions.8.0.0.nupkg.sha512",
+    "C:\\Users\\דיני רובינשטיין\\.nuget\\packages\\microsoft.extensions.dependencyinjection\\8.0.0\\microsoft.extensions.dependencyinjection.8.0.0.nupkg.sha512",
+    "C:\\Users\\דיני רובינשטיין\\.nuget\\packages\\microsoft.extensions.dependencyinjection.abstractions\\8.0.0\\microsoft.extensions.dependencyinjection.abstractions.8.0.0.nupkg.sha512",
+    "C:\\Users\\דיני רובינשטיין\\.nuget\\packages\\microsoft.extensions.logging\\8.0.0\\microsoft.extensions.logging.8.0.0.nupkg.sha512",
+    "C:\\Users\\דיני רובינשטיין\\.nuget\\packages\\microsoft.extensions.logging.abstractions\\8.0.0\\microsoft.extensions.logging.abstractions.8.0.0.nupkg.sha512",
+    "C:\\Users\\דיני רובינשטיין\\.nuget\\packages\\microsoft.extensions.options\\8.0.0\\microsoft.extensions.options.8.0.0.nupkg.sha512",
+    "C:\\Users\\דיני רובינשטיין\\.nuget\\packages\\microsoft.extensions.primitives\\8.0.0\\microsoft.extensions.primitives.8.0.0.nupkg.sha512",
+    "C:\\Users\\דיני רובינשטיין\\.nuget\\packages\\mimekit\\4.18.1\\mimekit.4.18.1.nupkg.sha512",
+    "C:\\Users\\דיני רובינשטיין\\.nuget\\packages\\nlog\\6.2.2\\nlog.6.2.2.nupkg.sha512",
+    "C:\\Users\\דיני רובינשטיין\\.nuget\\packages\\nlog.extensions.logging\\6.3.0\\nlog.extensions.logging.6.3.0.nupkg.sha512",
+    "C:\\Users\\דיני רובינשטיין\\.nuget\\packages\\nlog.mailkit\\6.1.6\\nlog.mailkit.6.1.6.nupkg.sha512",
+    "C:\\Users\\דיני רובינשטיין\\.nuget\\packages\\nlog.web.aspnetcore\\6.3.0\\nlog.web.aspnetcore.6.3.0.nupkg.sha512",
+    "C:\\Users\\דיני רובינשטיין\\.nuget\\packages\\system.formats.asn1\\10.0.0\\system.formats.asn1.10.0.0.nupkg.sha512",
+    "C:\\Users\\דיני רובינשטיין\\.nuget\\packages\\system.security.cryptography.pkcs\\10.0.0\\system.security.cryptography.pkcs.10.0.0.nupkg.sha512"
   ],
   "logs": []
 }

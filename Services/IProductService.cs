@@ -9,6 +9,6 @@ namespace Services
 {
     public interface IProductService
     {
-         Task<List<Product>> GetProduct();
+        Task<(List<Product> Items, int TotalCount)> GetProduct(int minPrice, int maxPrice, int position, int skip, int?[] categoryIds, string? desc);
     }
 }
