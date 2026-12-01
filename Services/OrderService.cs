@@ -20,6 +20,7 @@ namespace Services
        
         public Order Post(Order order)
         {
+            //Why is .Result used here? The assignment asks for no blocking calls: make the service method async and await the repository
             return repository.Post(order).Result;
 
         }

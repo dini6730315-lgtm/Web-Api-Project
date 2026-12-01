@@ -8,6 +8,7 @@ using System.Threading.Tasks;
 
 namespace Services
 {
+    //The assignment asks service classes to be public and to implement an interface: write public class CategoryService : ICategoryService
     internal class CategoryService
     {
         ICategoryRepository repository;

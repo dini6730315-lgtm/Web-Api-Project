@@ -6,6 +6,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace myapi.Models;
 
+//The assignment asks the DbContext to be in the Repositories project
 public partial class MyDataBaseContext : DbContext
 {
     public MyDataBaseContext(DbContextOptions<MyDataBaseContext> options)

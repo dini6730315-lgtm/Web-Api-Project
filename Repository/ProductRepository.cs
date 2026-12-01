@@ -10,6 +10,7 @@ using Repository.Models;
 
 namespace Repository
 {
+    //The assignment asks repository classes to be public: write public class ProductRepository
     internal class ProductRepository : IProductRepository
     {
         MyDataBaseContext db;

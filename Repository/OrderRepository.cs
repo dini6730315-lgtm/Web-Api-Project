@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 
 namespace Repository
 {
+    //The assignment asks repository classes to be public and to implement an interface: write public class OrderRepository : IOrderRepository
     internal class OrderRepository
     {
         MyDataBaseContext db;
