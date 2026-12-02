@@ -21,6 +21,7 @@ namespace Services
         }
         public  User Post(User user)
         {
+            //The assignment asks all functions to use async/await and no blocking calls: return Task<User> and await repository.Post(user) instead of .Result
             return repository.Post(user).Result;
 
         }

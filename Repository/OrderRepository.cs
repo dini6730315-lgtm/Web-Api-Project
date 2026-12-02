@@ -7,6 +7,8 @@ using System.Threading.Tasks;
 
 namespace Repository
 {
+    //The assignment asks layer classes to be public: write public class OrderRepository
+    //The assignment asks repository classes to implement an interface (IOrderRepository)
     internal class OrderRepository
     {
         MyDataBaseContext db;
