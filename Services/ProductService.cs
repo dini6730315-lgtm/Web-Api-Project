@@ -9,6 +9,7 @@ using System.Threading.Tasks;
 
 namespace Services
 {
+    //The assignment asks layer classes to be public: write public class ProductService
     internal class ProductService:IProductService
     {
 

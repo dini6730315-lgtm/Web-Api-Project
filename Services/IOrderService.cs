@@ -9,6 +9,7 @@ namespace Services
 {
     public interface IOrderService
     {
+        //The assignment asks all functions to use async/await: return Task<Order>
         Order Post(Order order);
     }
 }

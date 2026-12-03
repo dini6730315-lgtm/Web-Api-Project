@@ -15,6 +15,7 @@ namespace Repository
         {
             this.db = db;
         }
+        //The assignment asks all functions to use async/await: return Task<IEnumerable<string>>
         public IEnumerable<string> Get()
         {
             return new string[] { "Dini", "Rubinshtein" };
