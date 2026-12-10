@@ -26,13 +26,15 @@ async function getRespone() {
 const loginUser = async () => {
   
     const userlogin = {
-        userName: document.querySelector(".userNameLogin").value,
+        email: document.querySelector(".userNameLogin").value,
         password: document.querySelector(".passwordLogin").value
     }
+    console.log(userlogin);
+    console.log(JSON.stringify(userlogin));
          const responsePostLogin = await fetch('api/users/login', {
              method: 'POST',
              headers: {
-                 'Content-Type': 'application / json'
+                 'Content-Type': 'application/json'
              },
              body: JSON.stringify(userlogin)
          });
@@ -47,7 +49,7 @@ const loginUser = async () => {
 const put = async () => {   
     const postData =
     {
-        userName: document.querySelector(".userName").value,
+        Email: document.querySelector(".userName").value,
         password: document.querySelector(".password").value,
         firstName: document.querySelector(".firstName").value,
         lastName: document.querySelector(".lastName").value,

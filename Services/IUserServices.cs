@@ -5,10 +5,10 @@ namespace Services
 {
     public interface IUserService
     {
-        IEnumerable<string> Get();
+        Task<User> Get(Login loginUser);
         User GetById(int id);
-        User Post(User user);
-        User PostLogin(Login login);
+       Task<User> Post(User user);
+        Task<User> PostLogin(Login login);
         void Put(User user);
     }
 }

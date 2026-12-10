@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\דיני רובינשטיין\\source\\repos\\Web-Api-Proj\\Repository\\Repository.csproj": {}
+    "C:\\Users\\דיני רובינשטיין\\source\\repos\\Web-Api-Projectt\\Repository\\Repository.csproj": {}
   },
   "projects": {
-    "C:\\Users\\דיני רובינשטיין\\source\\repos\\Web-Api-Proj\\Entities\\Entities.csproj": {
+    "C:\\Users\\דיני רובינשטיין\\source\\repos\\Web-Api-Projectt\\Entities\\Entities.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\דיני רובינשטיין\\source\\repos\\Web-Api-Proj\\Entities\\Entities.csproj",
+        "projectUniqueName": "C:\\Users\\דיני רובינשטיין\\source\\repos\\Web-Api-Projectt\\Entities\\Entities.csproj",
         "projectName": "Entities",
-        "projectPath": "C:\\Users\\דיני רובינשטיין\\source\\repos\\Web-Api-Proj\\Entities\\Entities.csproj",
+        "projectPath": "C:\\Users\\דיני רובינשטיין\\source\\repos\\Web-Api-Projectt\\Entities\\Entities.csproj",
         "packagesPath": "C:\\Users\\דיני רובינשטיין\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\דיני רובינשטיין\\source\\repos\\Web-Api-Proj\\Entities\\obj\\",
+        "outputPath": "C:\\Users\\דיני רובינשטיין\\source\\repos\\Web-Api-Projectt\\Entities\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -83,14 +83,14 @@
         }
       }
     },
-    "C:\\Users\\דיני רובינשטיין\\source\\repos\\Web-Api-Proj\\Repository\\Repository.csproj": {
+    "C:\\Users\\דיני רובינשטיין\\source\\repos\\Web-Api-Projectt\\Repository\\Repository.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\דיני רובינשטיין\\source\\repos\\Web-Api-Proj\\Repository\\Repository.csproj",
+        "projectUniqueName": "C:\\Users\\דיני רובינשטיין\\source\\repos\\Web-Api-Projectt\\Repository\\Repository.csproj",
         "projectName": "Repository",
-        "projectPath": "C:\\Users\\דיני רובינשטיין\\source\\repos\\Web-Api-Proj\\Repository\\Repository.csproj",
+        "projectPath": "C:\\Users\\דיני רובינשטיין\\source\\repos\\Web-Api-Projectt\\Repository\\Repository.csproj",
         "packagesPath": "C:\\Users\\דיני רובינשטיין\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\דיני רובינשטיין\\source\\repos\\Web-Api-Proj\\Repository\\obj\\",
+        "outputPath": "C:\\Users\\דיני רובינשטיין\\source\\repos\\Web-Api-Projectt\\Repository\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -111,8 +111,8 @@
           "net9.0": {
             "targetAlias": "net9.0",
             "projectReferences": {
-              "C:\\Users\\דיני רובינשטיין\\source\\repos\\Web-Api-Proj\\Entities\\Entities.csproj": {
-                "projectPath": "C:\\Users\\דיני רובינשטיין\\source\\repos\\Web-Api-Proj\\Entities\\Entities.csproj"
+              "C:\\Users\\דיני רובינשטיין\\source\\repos\\Web-Api-Projectt\\Entities\\Entities.csproj": {
+                "projectPath": "C:\\Users\\דיני רובינשטיין\\source\\repos\\Web-Api-Projectt\\Entities\\Entities.csproj"
               }
             }
           }

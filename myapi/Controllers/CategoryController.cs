@@ -1,4 +1,6 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using AutoMapper;
+using DTOs;
+using Microsoft.AspNetCore.Mvc;
 using Repository.Models;
 using Services;
 
@@ -11,41 +13,23 @@ namespace myapi.Controllers
     public class CategoryController : ControllerBase
     {
         ICategoryService categoryService;
-        public CategoryController(ICategoryService _categoryServices)
+        IMapper _mapper;
+        ILogger _logger;
+        public CategoryController(ICategoryService _categoryServices, ILogger logger,IMapper mapper)
         {
             categoryService = _categoryServices;
+            _logger = logger;
+            _mapper = mapper;
         }
         [HttpGet]
-        public async Task<List<Category>> GetCategory()
+        public async Task<List<CategoryDTO>> GetCategory(Category category)
         {
-            return await categoryService.GetCategory();
-        }
-        // GET: api/<CategoryController>
-       
 
-        // GET api/<CategoryController>/5
-        [HttpGet("{id}")]
-        public string Get(int id)
-        {
-            return "value";
+            IEnumerable<Category> categories = await categoryService.GetCategory();
+            IEnumerable<CategoryDTO> categoriesDTOs = _mapper.Map<IEnumerable<Category>, IEnumerable<CategoryDTO>>(categories);
+            return (List<CategoryDTO>)categoriesDTOs;
+
         }
 
-        // POST api/<CategoryController>
-        [HttpPost]
-        public void Post([FromBody] string value)
-        {
-        }
-
-        // PUT api/<CategoryController>/5
-        [HttpPut("{id}")]
-        public void Put(int id, [FromBody] string value)
-        {
-        }
-
-        // DELETE api/<CategoryController>/5
-        [HttpDelete("{id}")]
-        public void Delete(int id)
-        {
-        }
     }
 }

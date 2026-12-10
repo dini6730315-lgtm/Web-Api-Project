@@ -4,10 +4,14 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Entities
+
+namespace DTOs
 {
-   public record CategoryDTO
-    {
-        public string CategoryName { get; set; }
-    }
+  
+    
+        public record CategoryDTO(int Id,  string CategoryName );
+
+
+
+   
 }

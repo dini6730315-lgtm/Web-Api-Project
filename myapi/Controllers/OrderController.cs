@@ -1,4 +1,6 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using AutoMapper;
+using DTOs;
+using Microsoft.AspNetCore.Mvc;
 using Repository.Models;
 using Services;
 
@@ -10,23 +12,32 @@ namespace myapi.Controllers
     [ApiController]
     public class OrderController : ControllerBase
     {
-        IOrderService orderService;
-        public OrderController(IOrderService _orderServices)
+        IOrderService _orderService;
+        ILogger<OrderController> _logger;
+        IMapper _mapper;
+        public OrderController(IOrderService orderService, ILogger<OrderController> logger, IMapper mapper)
         {
-            orderService = _orderServices;
+            _orderService = orderService;
+            _logger = logger;
+            _mapper = mapper;
         }
-        // GET: api/<UsersController>
-        
-     
+
 
 
 
         [HttpPost]
-        public ActionResult<Order> Post([FromBody] Order order)
+        public async Task<ActionResult<Order>> Post([FromBody] OrderDTORequest orderRequestDTO)
         {
-            order = orderService.Post(order);
-            return CreatedAtAction(nameof(Get), new { id = order.Id }, order);
+            Order order = _mapper.Map<OrderDTORequest, Order>(orderRequestDTO);
+            order = await _orderService.Post(order);
+            if (order == null)
+                return BadRequest();
+            OrderDTOResponse orderResponseDTO = _mapper.Map<Order, OrderDTOResponse>(order);
+            _logger.LogInformation($"Added order number: {order.Id}, by user number: {order.UserId} ");
+            return CreatedAtAction(nameof(Get), new { id = orderResponseDTO.id }, orderResponseDTO);
+
         }
+
         // GET: api/<OrderController>
         [HttpGet]
         public IEnumerable<string> Get()
@@ -34,26 +45,6 @@ namespace myapi.Controllers
             return new string[] { "value1", "value2" };
         }
 
-        // GET api/<OrderController>/5
-        [HttpGet("{id}")]
-        public string Get(int id)
-        {
-            return "value";
-        }
-
-        // POST api/<OrderController>
-       
-
-        // PUT api/<OrderController>/5
-        [HttpPut("{id}")]
-        public void Put(int id, [FromBody] string value)
-        {
-        }
-
-        // DELETE api/<OrderController>/5
-        [HttpDelete("{id}")]
-        public void Delete(int id)
-        {
-        }
+     
     }
 }

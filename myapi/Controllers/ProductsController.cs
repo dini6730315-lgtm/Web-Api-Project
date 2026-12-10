@@ -1,4 +1,6 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using AutoMapper;
+using DTOs;
+using Microsoft.AspNetCore.Mvc;
 using Repository.Models;
 using Services;
 
@@ -10,23 +12,36 @@ namespace myapi.Controllers
     [ApiController]
     public class ProductsController : ControllerBase
     {
-        IProductService productService;
-        public ProductsController(IProductService _productServices)
+        IProductService _productService;
+        IMapper _mapper;
+        public ProductsController(IProductService productsService, IMapper mapper)
         {
-            productService = _productServices;
+            _productService = productsService;
+            _mapper = mapper;
         }
-        [HttpGet]
-        public async Task<(List<Product> Items, int TotalCount)> GetProduct(int minPrice, int maxPrice, int position, int skip, int?[] categoryIds, string? desc)
-        {
-            return await productService.GetProduct(minPrice, maxPrice, position, skip, categoryIds, desc);
-        }
-    
-       
-      
 
-       
+        
+
+        [HttpGet]
+        public async Task<(List<ProductDTO> Items, int TotalCount)> GetProduct(
+    int minPrice, int maxPrice, int position, int skip,
+    int?[] categoryIds, string? desc)
+        {
+            var result = await _productService.GetProduct(
+                minPrice, maxPrice, position, skip, categoryIds, desc);
+
+            List<ProductDTO> productsDtos =
+                _mapper.Map<List<ProductDTO>>(result.Items);
+
+            return (productsDtos, result.TotalCount);
+        }
+
+
+
+
+
 
         // PUT api/<ProductsController>/5
-   
+
     }
 }

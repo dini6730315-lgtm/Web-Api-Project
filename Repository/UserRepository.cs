@@ -29,7 +29,7 @@ namespace Repository
         {
             var user = await db.Users.FirstOrDefaultAsync(x=>x.Password==login.password && x.Password == login.password);
             //var userName = await db.Users.FindAsync(login.userName);
-            if (user.Password == login.password && login.userName == user.Email)
+            if (user.Password == login.password && login.Email == user.Email)
             {
                 return user;
             }

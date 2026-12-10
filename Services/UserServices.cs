@@ -14,21 +14,20 @@ namespace Services
             repository = userRepository;
         }
 
-        public IEnumerable<string> Get()
+        public async Task<User> Get(Login loginUser)
         {
-
-            return repository.Get();
+            return await repository.PostLogin(loginUser);
         }
-        public  User Post(User user)
+        public async Task<User> Post(User user)
         {
-            return repository.Post(user).Result;
+            return await repository.Post(user);
 
         }
 
-        public User PostLogin(Login login)
+        public async Task<User> PostLogin(Login login)
         {
 
-            return repository.PostLogin(login).Result;
+            return  await repository.PostLogin(login);
 
         }
 

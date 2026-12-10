@@ -1237,6 +1237,16 @@
           "buildTransitive/Xamarin.Forms.targets": {}
         }
       },
+      "DTOs/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v9.0",
+        "compile": {
+          "bin/placeholder/DTOs.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/DTOs.dll": {}
+        }
+      },
       "Entities/1.0.0": {
         "type": "project",
         "framework": ".NETCoreApp,Version=v9.0",
@@ -3557,6 +3567,11 @@
         "xamarin.forms.nuspec"
       ]
     },
+    "DTOs/1.0.0": {
+      "type": "project",
+      "path": "../DTOs/DTOs.csproj",
+      "msbuildProject": "../DTOs/DTOs.csproj"
+    },
     "Entities/1.0.0": {
       "type": "project",
       "path": "../Entities/Entities.csproj",
@@ -3570,6 +3585,7 @@
   },
   "projectFileDependencyGroups": {
     "net9.0": [
+      "DTOs >= 1.0.0",
       "Entities >= 1.0.0",
       "Repository >= 1.0.0",
       "Syncfusion.Xamarin.Core >= 30.2.4"
@@ -3582,11 +3598,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\דיני רובינשטיין\\source\\repos\\Web-Api-Proj\\Services\\Services.csproj",
+      "projectUniqueName": "C:\\Users\\דיני רובינשטיין\\source\\repos\\Web-Api-Projectt\\Services\\Services.csproj",
       "projectName": "Services",
-      "projectPath": "C:\\Users\\דיני רובינשטיין\\source\\repos\\Web-Api-Proj\\Services\\Services.csproj",
+      "projectPath": "C:\\Users\\דיני רובינשטיין\\source\\repos\\Web-Api-Projectt\\Services\\Services.csproj",
       "packagesPath": "C:\\Users\\דיני רובינשטיין\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\דיני רובינשטיין\\source\\repos\\Web-Api-Proj\\Services\\obj\\",
+      "outputPath": "C:\\Users\\דיני רובינשטיין\\source\\repos\\Web-Api-Projectt\\Services\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -3607,11 +3623,14 @@
         "net9.0": {
           "targetAlias": "net9.0",
           "projectReferences": {
-            "C:\\Users\\דיני רובינשטיין\\source\\repos\\Web-Api-Proj\\Entities\\Entities.csproj": {
-              "projectPath": "C:\\Users\\דיני רובינשטיין\\source\\repos\\Web-Api-Proj\\Entities\\Entities.csproj"
+            "C:\\Users\\דיני רובינשטיין\\source\\repos\\Web-Api-Projectt\\DTOs\\DTOs.csproj": {
+              "projectPath": "C:\\Users\\דיני רובינשטיין\\source\\repos\\Web-Api-Projectt\\DTOs\\DTOs.csproj"
             },
-            "C:\\Users\\דיני רובינשטיין\\source\\repos\\Web-Api-Proj\\Repository\\Repository.csproj": {
-              "projectPath": "C:\\Users\\דיני רובינשטיין\\source\\repos\\Web-Api-Proj\\Repository\\Repository.csproj"
+            "C:\\Users\\דיני רובינשטיין\\source\\repos\\Web-Api-Projectt\\Entities\\Entities.csproj": {
+              "projectPath": "C:\\Users\\דיני רובינשטיין\\source\\repos\\Web-Api-Projectt\\Entities\\Entities.csproj"
+            },
+            "C:\\Users\\דיני רובינשטיין\\source\\repos\\Web-Api-Projectt\\Repository\\Repository.csproj": {
+              "projectPath": "C:\\Users\\דיני רובינשטיין\\source\\repos\\Web-Api-Projectt\\Repository\\Repository.csproj"
             }
           }
         }

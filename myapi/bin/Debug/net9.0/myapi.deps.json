@@ -8,6 +8,7 @@
     ".NETCoreApp,Version=v9.0": {
       "myapi/1.0.0": {
         "dependencies": {
+          "DTOs": "1.0.0",
           "Entities": "1.0.0",
           "Microsoft.AspNetCore.OpenApi": "9.0.0",
           "Microsoft.Extensions.DependencyInjection": "9.0.0",
@@ -744,6 +745,14 @@
           }
         }
       },
+      "DTOs/1.0.0": {
+        "runtime": {
+          "DTOs.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      },
       "Entities/1.0.0": {
         "dependencies": {
           "AutoMapper.Extensions.Microsoft.DependencyInjection": "12.0.0",
@@ -772,6 +781,7 @@
       },
       "Services/1.0.0": {
         "dependencies": {
+          "DTOs": "1.0.0",
           "Entities": "1.0.0",
           "Repository": "1.0.0",
           "Syncfusion.Xamarin.Core": "30.2.4"
@@ -1329,6 +1339,11 @@
       "sha512": "sha512-3CKGKJe4SnFrks38EuF4iq1DT6IqsyNu/zMQp9GOpaipb7qdZndjjTXQa1/dkNh/OoxD0/aTcIBrRrbD4ALeGQ==",
       "path": "zxcvbn-core/7.0.92",
       "hashPath": "zxcvbn-core.7.0.92.nupkg.sha512"
+    },
+    "DTOs/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
     },
     "Entities/1.0.0": {
       "type": "project",

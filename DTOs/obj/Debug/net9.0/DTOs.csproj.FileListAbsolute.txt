@@ -1,0 +1,12 @@
+C:\Users\דיני רובינשטיין\source\repos\Web-Api-Projectt\DTOs\obj\Debug\net9.0\DTOs.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\דיני רובינשטיין\source\repos\Web-Api-Projectt\DTOs\obj\Debug\net9.0\DTOs.AssemblyInfoInputs.cache
+C:\Users\דיני רובינשטיין\source\repos\Web-Api-Projectt\DTOs\obj\Debug\net9.0\DTOs.AssemblyInfo.cs
+C:\Users\דיני רובינשטיין\source\repos\Web-Api-Projectt\DTOs\obj\Debug\net9.0\DTOs.csproj.CoreCompileInputs.cache
+C:\Users\דיני רובינשטיין\source\repos\Web-Api-Projectt\DTOs\obj\Debug\net9.0\DTOs.sourcelink.json
+C:\Users\דיני רובינשטיין\source\repos\Web-Api-Projectt\DTOs\bin\Debug\net9.0\DTOs.deps.json
+C:\Users\דיני רובינשטיין\source\repos\Web-Api-Projectt\DTOs\bin\Debug\net9.0\DTOs.dll
+C:\Users\דיני רובינשטיין\source\repos\Web-Api-Projectt\DTOs\bin\Debug\net9.0\DTOs.pdb
+C:\Users\דיני רובינשטיין\source\repos\Web-Api-Projectt\DTOs\obj\Debug\net9.0\DTOs.dll
+C:\Users\דיני רובינשטיין\source\repos\Web-Api-Projectt\DTOs\obj\Debug\net9.0\refint\DTOs.dll
+C:\Users\דיני רובינשטיין\source\repos\Web-Api-Projectt\DTOs\obj\Debug\net9.0\DTOs.pdb
+C:\Users\דיני רובינשטיין\source\repos\Web-Api-Projectt\DTOs\obj\Debug\net9.0\ref\DTOs.dll

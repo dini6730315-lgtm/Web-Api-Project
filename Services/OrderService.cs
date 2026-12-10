@@ -1,10 +1,11 @@
-﻿using Repository;
-using Repository.Models;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Mvc;
+using Repository;
+using Repository.Models;
 
 namespace Services
 {
@@ -18,9 +19,9 @@ namespace Services
         }
 
        
-        public Order Post(Order order)
+        public async Task<Order> Post(Order order)
         {
-            return repository.Post(order).Result;
+            return await repository.Post(order);
 
         }
     }

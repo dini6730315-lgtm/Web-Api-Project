@@ -11,12 +11,12 @@ public partial class User
     public int Id { get; set; }
 
     public string Email { get; set; }
-
+    
     public string FirstName { get; set; }
 
     public string LastName { get; set; }
-
+    [StringLength(100,MinimumLength =8, ErrorMessage = "Password length Must be at least 8")]
     public string Password { get; set; }
-    [StringLength(8,ErrorMessage ="Password length Must be at least 8")]
+ 
     public virtual ICollection<Order> Orders { get; set; } = new List<Order>();
 }
