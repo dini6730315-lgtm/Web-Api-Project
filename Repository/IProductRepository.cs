@@ -1,5 +1,4 @@
-﻿using Entities;
-using Repository.Models;
+﻿using Repository.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,7 +9,7 @@ namespace Repository
 {
     public interface IProductRepository
     {
-        Task<(List<Product> Items, int TotalCount)> GetProducts(int minPrice, int maxPrice, int position, int skip, int?[] categoryIds, string? desc);
+        Task<(List<Product> Items, int TotalCount)> GetProducts(int? minPrice, int? maxPrice, int position, int skip, int?[] categoryIds, string? desc);
 
 
 

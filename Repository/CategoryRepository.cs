@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace Repository
 {
-    internal class CategoryRepository:ICategoryRepository
+    public class CategoryRepository:ICategoryRepository
     {
         MyDataBaseContext db;
 

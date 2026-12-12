@@ -6,9 +6,10 @@ namespace Services
     public interface IUserService
     {
         Task<User> Get(Login loginUser);
-        User GetById(int id);
-       Task<User> Post(User user);
+        Task<User> GetById(int id);
+        Task<User> Post(User user);
         Task<User> PostLogin(Login login);
-        void Put(User user);
+        Task<User> Put(User user);
+        int CheckPassword(string password);
     }
 }

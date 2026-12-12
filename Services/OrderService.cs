@@ -3,13 +3,12 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using Microsoft.AspNetCore.Mvc;
 using Repository;
 using Repository.Models;
 
 namespace Services
 {
-    internal class OrderService:IOrderService
+    public class OrderService:IOrderService
     {
         IOrderRepository repository;
 
@@ -18,11 +17,16 @@ namespace Services
             repository = orderRepository;
         }
 
-       
+
         public async Task<Order> Post(Order order)
         {
             return await repository.Post(order);
 
+        }
+
+        public async Task<Order> GetById(int id)
+        {
+            return await repository.GetById(id);
         }
     }
 }

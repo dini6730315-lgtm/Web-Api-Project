@@ -14,15 +14,15 @@ namespace myapi.Controllers
     {
         ICategoryService categoryService;
         IMapper _mapper;
-        ILogger _logger;
-        public CategoryController(ICategoryService _categoryServices, ILogger logger,IMapper mapper)
+        ILogger<CategoryController> _logger;
+        public CategoryController(ICategoryService _categoryServices, ILogger<CategoryController> logger,IMapper mapper)
         {
             categoryService = _categoryServices;
             _logger = logger;
             _mapper = mapper;
         }
         [HttpGet]
-        public async Task<List<CategoryDTO>> GetCategory(Category category)
+        public async Task<List<CategoryDTO>> GetCategory()
         {
 
             IEnumerable<Category> categories = await categoryService.GetCategory();

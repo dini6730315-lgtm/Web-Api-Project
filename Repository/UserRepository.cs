@@ -1,35 +1,27 @@
 ﻿using Entities;
 using Repository.Models;
-using System.Text.Json;
-using System.Threading.Tasks;
-using System.Linq;
 using Microsoft.EntityFrameworkCore;
 namespace Repository
 {
     public class UserRepository : IUserRepository
-    {         private readonly int numberOfUsers=0;
+    {
         MyDataBaseContext db;
-       
+
 
         public UserRepository(MyDataBaseContext db)
         {
             this.db = db;
         }
-        public IEnumerable<string> Get()
-        {
-            return new string[] { "Dini", "Rubinshtein" };
-        }
         public async Task<User> Post(User user)
-        {           
+        {
             await db.Users.AddAsync(user);
             await db.SaveChangesAsync();
             return user;
         }
         public async Task<User> PostLogin(Login login)
         {
-            var user = await db.Users.FirstOrDefaultAsync(x=>x.Password==login.password && x.Password == login.password);
-            //var userName = await db.Users.FindAsync(login.userName);
-            if (user.Password == login.password && login.Email == user.Email)
+            var user = await db.Users.FirstOrDefaultAsync(x => x.Email == login.Email);
+            if (user != null && user.Password == login.password)
             {
                 return user;
             }
@@ -39,10 +31,9 @@ namespace Repository
 
         public async Task<User> GetById(int id)
         {
-            var user = await db.Users.FindAsync(id);            
+            var user = await db.Users.FindAsync(id);
             return user;
         }
-        // PUT api/<UsersController>/5
 
 
         public async Task<User> Put(User user)
@@ -51,9 +42,9 @@ namespace Repository
             if (userToUpdate != null) {
                 db.Users.Entry(userToUpdate).CurrentValues.SetValues(user);
                 await db.SaveChangesAsync();
-                return user;
+                return userToUpdate;
             }
-            return null;               
+            return null;
         }
     }
 }

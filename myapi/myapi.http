@@ -1,6 +1,28 @@
-@myapi_HostAddress = http://localhost:5135
+@myapi_HostAddress = http://localhost:5046
 
-GET {{myapi_HostAddress}}/weatherforecast/
+GET {{myapi_HostAddress}}/api/Category
+Accept: application/json
+
+###
+
+GET {{myapi_HostAddress}}/api/Products?minPrice=0&maxPrice=1000&position=1&skip=10
+Accept: application/json
+
+###
+
+GET {{myapi_HostAddress}}/api/Users/2
+Accept: application/json
+
+###
+
+POST {{myapi_HostAddress}}/api/Users/check
+Content-Type: application/json
+
+"Example-Password-123"
+
+###
+
+GET {{myapi_HostAddress}}/api/Order/1
 Accept: application/json
 
 ###

@@ -4,8 +4,6 @@ using Microsoft.AspNetCore.Mvc;
 using Repository.Models;
 using Services;
 
-// For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-
 namespace myapi.Controllers
 {
     [Route("api/[controller]")]
@@ -20,12 +18,11 @@ namespace myapi.Controllers
             _mapper = mapper;
         }
 
-        
-
+        // position is the 1-based page number; skip is the page size.
         [HttpGet]
-        public async Task<(List<ProductDTO> Items, int TotalCount)> GetProduct(
-    int minPrice, int maxPrice, int position, int skip,
-    int?[] categoryIds, string? desc)
+        public async Task<ActionResult<ProductPageResponseDTO>> GetProduct(
+            int? minPrice, int? maxPrice, int position, int skip,
+            [FromQuery] int?[] categoryIds, string? desc)
         {
             var result = await _productService.GetProduct(
                 minPrice, maxPrice, position, skip, categoryIds, desc);
@@ -33,15 +30,7 @@ namespace myapi.Controllers
             List<ProductDTO> productsDtos =
                 _mapper.Map<List<ProductDTO>>(result.Items);
 
-            return (productsDtos, result.TotalCount);
+            return Ok(new ProductPageResponseDTO(productsDtos, result.TotalCount));
         }
-
-
-
-
-
-
-        // PUT api/<ProductsController>/5
-
     }
 }

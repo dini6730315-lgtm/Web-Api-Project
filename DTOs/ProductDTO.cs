@@ -8,8 +8,9 @@ using System.Threading.Tasks;
 
 namespace DTOs
 {
- 
+
     public record ProductDTO(int Id, string ProductName, string CategoryName, decimal Price, string Description);
+    public record ProductPageResponseDTO(List<ProductDTO> Items, int TotalCount);
 
 
 

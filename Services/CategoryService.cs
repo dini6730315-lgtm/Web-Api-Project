@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace Services
 {
-    internal class CategoryService
+    public class CategoryService : ICategoryService
     {
         ICategoryRepository repository;
 

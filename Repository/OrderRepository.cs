@@ -3,12 +3,12 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using Repository.Models;
 
 namespace Repository
 {
-    internal class OrderRepository
+    public class OrderRepository : IOrderRepository
     {
         MyDataBaseContext db;
 
@@ -21,7 +21,16 @@ namespace Repository
         {
             await db.Orders.AddAsync(order);
             await db.SaveChangesAsync();
-            return order;
+            // Reload with the items' products, so the response can include product names.
+            return await GetById(order.Id);
+        }
+
+        public async Task<Order> GetById(int id)
+        {
+            return await db.Orders
+                .Include(order => order.OrderItems)
+                .ThenInclude(item => item.Product)
+                .FirstOrDefaultAsync(order => order.Id == id);
         }
     }
 }

@@ -4,8 +4,6 @@ using Microsoft.AspNetCore.Mvc;
 using Repository.Models;
 using Services;
 
-// For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-
 namespace myapi.Controllers
 {
     [Route("api/[controller]")]
@@ -22,29 +20,25 @@ namespace myapi.Controllers
             _mapper = mapper;
         }
 
-
-
+        [HttpGet("{id}")]
+        public async Task<ActionResult<OrderResponseDTO>> GetById(int id)
+        {
+            Order order = await _orderService.GetById(id);
+            if (order == null)
+                return NotFound();
+            return Ok(_mapper.Map<Order, OrderResponseDTO>(order));
+        }
 
         [HttpPost]
-        public async Task<ActionResult<Order>> Post([FromBody] OrderDTORequest orderRequestDTO)
+        public async Task<ActionResult<OrderResponseDTO>> Post([FromBody] OrderRequestDTO orderRequestDTO)
         {
-            Order order = _mapper.Map<OrderDTORequest, Order>(orderRequestDTO);
+            Order order = _mapper.Map<OrderRequestDTO, Order>(orderRequestDTO);
             order = await _orderService.Post(order);
             if (order == null)
                 return BadRequest();
-            OrderDTOResponse orderResponseDTO = _mapper.Map<Order, OrderDTOResponse>(order);
-            _logger.LogInformation($"Added order number: {order.Id}, by user number: {order.UserId} ");
-            return CreatedAtAction(nameof(Get), new { id = orderResponseDTO.id }, orderResponseDTO);
-
+            OrderResponseDTO orderResponseDTO = _mapper.Map<Order, OrderResponseDTO>(order);
+            _logger.LogInformation("Added order {OrderId} for user {UserId}", order.Id, order.UserId);
+            return CreatedAtAction(nameof(GetById), new { id = order.Id }, orderResponseDTO);
         }
-
-        // GET: api/<OrderController>
-        [HttpGet]
-        public IEnumerable<string> Get()
-        {
-            return new string[] { "value1", "value2" };
-        }
-
-     
     }
 }

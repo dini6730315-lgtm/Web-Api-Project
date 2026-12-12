@@ -1,0 +1,31 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dotnet build:*)",
+      "Bash(dotnet test:*)",
+      "Bash(dotnet restore:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git checkout -- DTOs/bin DTOs/obj Entities/bin Entities/obj Repository/bin Repository/obj Services/bin Services/obj myapi/bin myapi/obj)"
+    ],
+    "ask": [
+      "Bash(git commit:*)",
+      "Bash(git push:*)",
+      "Bash(dotnet add package:*)",
+      "Bash(dotnet add * package:*)"
+    ],
+    "deny": [
+      "Read(./**/.env)",
+      "Read(./**/.env.*)",
+      "Read(./**/appsettings.Production.json)",
+      "Read(./myapi/appsettings.json)",
+      "Read(./.mcp.json)",
+      "Read(./myapi/nlog.config)",
+      "Read(./**/file.txt)",
+      "Bash(rm -rf:*)",
+      "Bash(rm -fr:*)",
+      "Bash(rm -r -f:*)"
+    ]
+  }
+}

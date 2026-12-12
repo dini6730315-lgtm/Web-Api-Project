@@ -1,6 +1,4 @@
 ﻿using Entities;
-//using Syncfusion.XForms.Android.Core;
-using System.Text.Json;
 using Repository;
 using Repository.Models;
 namespace Services
@@ -32,20 +30,20 @@ namespace Services
         }
 
 
-        public User GetById(int id)
+        public async Task<User> GetById(int id)
         {
-            return repository.GetById(id).Result;
+            return await repository.GetById(id);
         }
-        // PUT api/<UsersController>/5
 
-        //public int Check( string password)
-        //{
-        //    //var results = Core.EvaluatePassword(password);
-        //    //return results.Score;
-        //}
-        public void Put(User user)
+        // Password strength score from 0 (weak) to 4 (strong).
+        public int CheckPassword(string password)
         {
-            repository.Put(user);
+            return Zxcvbn.Core.EvaluatePassword(password ?? "").Score;
+        }
+
+        public async Task<User> Put(User user)
+        {
+            return await repository.Put(user);
         }
     }
 }

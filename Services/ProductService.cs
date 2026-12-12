@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace Services
 {
-    internal class ProductService:IProductService
+    public class ProductService:IProductService
     {
 
 
@@ -20,7 +20,7 @@ namespace Services
             repository = productRepository;
         }
 
-        public async Task<(List<Product> Items, int TotalCount)> GetProduct(int minPrice, int maxPrice, int position, int skip, int?[] categoryIds, string? desc)
+        public async Task<(List<Product> Items, int TotalCount)> GetProduct(int? minPrice, int? maxPrice, int position, int skip, int?[] categoryIds, string? desc)
         {
             return await repository.GetProducts(minPrice, maxPrice, position, skip, categoryIds, desc);
         }

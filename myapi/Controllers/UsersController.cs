@@ -1,83 +1,76 @@
-﻿using System.Text.Json;
-using AutoMapper;
+﻿using AutoMapper;
 using DTOs;
 using Entities;
 using Microsoft.AspNetCore.Mvc;
 using Repository.Models;
 using Services;
-using Xamarin.Forms;
-using Zxcvbn;
 
-// For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-
-namespace APIproj.Controllers
+namespace myapi.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-  
+
     public class UsersController : ControllerBase
     {
         IUserService _userService;
         ILogger<UsersController> _logger;
         IMapper _mapper;
-        IConfiguration _configuration;
-      
-        //  IUserService userService;
-        // private readonly ILogger<UsersController> logger;
-        public UsersController(IUserService usersService,  IConfiguration configuration, ILogger<UsersController> logger, IMapper mapper)
+
+        public UsersController(IUserService usersService, ILogger<UsersController> logger, IMapper mapper)
         {
             _userService = usersService;
-            _configuration = configuration;
             _logger = logger;
             _mapper = mapper;
         }
-        // GET: api/<UsersController>
-        [HttpGet]
-        public IEnumerable<string> Get()
-        {
 
-            return new string[] { "Dini", "Rubinshtein" };
+        [HttpGet("{id}")]
+        public async Task<ActionResult<UserResponseDTO>> GetById(int id)
+        {
+            User user = await _userService.GetById(id);
+            if (user == null)
+                return NotFound();
+            return Ok(_mapper.Map<User, UserResponseDTO>(user));
         }
 
-
-        
         [HttpPost]
-        public async Task<ActionResult<UserResponseDTO>> Post([FromBody] User user)
+        public async Task<ActionResult<UserResponseDTO>> Post([FromBody] UserRequestDTO userRequestDTO)
         {
-          
+            User user = _mapper.Map<UserRequestDTO, User>(userRequestDTO);
             user = await _userService.Post(user);
-            return CreatedAtAction(nameof(Get), new { id = user.Id}, user);
+            UserResponseDTO userDTO = _mapper.Map<User, UserResponseDTO>(user);
+            _logger.LogInformation("Registered user {UserId}", user.Id);
+            return CreatedAtAction(nameof(GetById), new { id = user.Id }, userDTO);
         }
+
         [HttpPost("login")]
         public async Task<ActionResult<UserResponseDTO>> PostLoginAsync([FromBody] LoginUserRequestDTO loginUserRequestDTO)
         {
             Login loginUser = _mapper.Map<LoginUserRequestDTO, Login>(loginUserRequestDTO);
+            _logger.LogInformation("Login attempted with email {Email}", loginUser.Email);
             var user = await _userService.Get(loginUser);
             if (user == null)
-                return NoContent();
+                return Unauthorized();
             UserResponseDTO userDTO = _mapper.Map<User, UserResponseDTO>(user);
-            _logger.LogInformation($"Login attempted with user name: {loginUser.Email} ");
             return Ok(userDTO);
         }
-       // [HttpPost("check")]
-        //public ActionResult<int> Check([FromBody] string password)
-        //{
-        //   //return userService.Check(password);
-        //}
-        [HttpGet("{id}")]
-        public ActionResult<User> GetById([FromBody] int id)
+
+        // Returns a password strength score from 0 (weak) to 4 (strong).
+        [HttpPost("check")]
+        public ActionResult<int> Check([FromBody] string password)
         {
-           return _userService.GetById(id);
-        }
-        // PUT api/<UsersController>/5
-
-        [HttpPut]
-            public void Put([FromBody] User user)
-            {
-             _userService.Put(user);    
+            return _userService.CheckPassword(password);
         }
 
-         
+        [HttpPut("{id}")]
+        public async Task<ActionResult<UserResponseDTO>> Put(int id, [FromBody] UserRequestDTO userRequestDTO)
+        {
+            User user = _mapper.Map<UserRequestDTO, User>(userRequestDTO);
+            user.Id = id;
+            User updated = await _userService.Put(user);
+            if (updated == null)
+                return NotFound();
+            _logger.LogInformation("Updated user {UserId}", id);
+            return Ok(_mapper.Map<User, UserResponseDTO>(updated));
         }
     }
-
+}
