@@ -13,6 +13,7 @@ ASP.NET Core Web API on .NET 9. SQL Server through EF Core (database-first), Aut
 - Tests (xUnit + Moq, project `Tests/`): `dotnet test`. Run one test with `dotnet test --filter "FullyQualifiedName~UserServiceTests.Post_ValidUser_ReturnsSavedUser"`. See the `write-unit-tests` skill.
 - `bin/` and `obj/` of the original five projects are committed to Git, so every build shows them as modified. Restore them with `git checkout -- DTOs/bin DTOs/obj Entities/bin Entities/obj Repository/bin Repository/obj Services/bin Services/obj myapi/bin myapi/obj` unless the user wants them committed.
 - Claude Code permissions (allowed, ask-first and blocked commands and files) are configured in `.claude/settings.json`.
+- Hooks (`.claude/hooks/hooks.js`, wired in `.claude/settings.json`): block shell access to secret files and destructive Git/file commands, block committing secrets, ask before editing `myapi/Program.cs`, build-check edited C# files in the background, restore bin/obj after `dotnet` commands, log MCP `execute` statements to `.claude/logs/sql-audit.log`, and run `dotnet test` at the end of a turn when C# files changed. Requires Node.js.
 
 `Program.cs` picks the connection string by name: `"Home"` (current) or `"Scool"`, both in `myapi/appsettings.json`.
 

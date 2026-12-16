@@ -1,2 +1,6 @@
 
 .vs/
+
+# Claude Code hook output (local only)
+.claude/logs/
+.claude/hook-state/
