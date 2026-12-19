@@ -38,6 +38,27 @@ paths:
   ```
 - Never log passwords.
 
+## Clean code
+
+Apply these to new and changed code. Don't refactor existing code that the task doesn't touch; mention problems instead (see "Working agreements" in `CLAUDE.md`).
+
+- **One job per method.** Keep methods short and focused. If a method needs a comment to separate its steps, split it into well-named private methods.
+- **One responsibility per class.** Controllers do HTTP only, services hold business logic, and repositories do database access (see `architecture.md`). Don't put logic in the wrong layer to save a file.
+- **Clear names.** Use full, descriptive names (`totalSum`, `existingUser`), not abbreviations or one-letter names, except short lambda parameters (`u => u.Email`) and loop indexes.
+- **No magic values.** Put repeated or meaningful numbers and strings in a named `const` or in configuration, e.g. `private const int MinPasswordScore = 2;`.
+- **Early returns.** Check invalid input and "not found" first and return; avoid deep `if`/`else` nesting.
+  ```csharp
+  var user = await _userService.GetById(id);
+  if (user == null)
+      return NotFound();
+  return Ok(_mapper.Map<UserResponseDTO>(user));
+  ```
+- **No duplication.** If the same logic appears twice, extract it into one method. Mapping belongs in `Services/Mapper.cs`, not copied between controllers.
+- **No dead code.** Remove unused variables, parameters, methods and commented-out code. Git keeps the history.
+- **Comments explain why, not what.** Code should read clearly without comments; add one only for a non-obvious reason, workaround or rule.
+- **Small parameter lists.** More than about four parameters usually means a DTO or record should be passed instead.
+- **Fail clearly.** Don't swallow exceptions with an empty `catch`. Catch only what you can handle, and log it with `ILogger<T>`.
+
 ## Formatting
 
 - Follow `.editorconfig`: 4-space indentation, CRLF line endings, System usings first.

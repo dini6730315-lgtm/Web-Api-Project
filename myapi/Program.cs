@@ -3,6 +3,7 @@ using NLog.Web;
 using Repository;
 using Repository.Models;
 using Services;
+using myapi.Middleware;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -26,6 +27,7 @@ builder.Services.AddDbContext<MyDataBaseContext>(options =>
 builder.Services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
 builder.Host.UseNLog();
 var app = builder.Build();
+app.UseErrorHandlingMiddleware();
 // ===== הגדרת ה-pipeline אחרי Build =====
 if (app.Environment.IsDevelopment())
 {
